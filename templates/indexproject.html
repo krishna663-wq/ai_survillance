@@ -1,174 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>ObjectDetection-YOLOv8</title>
+    <title>ObjectDetection — YOLOv8</title>
     <style>
-        body{
-        font-family:Helvetica, sans-serif;
-        margin:0px;
-        padding:0px;
-        }
-        header.feature-box.right{
-        background-color:black;
-        color:white;
-        height:120px;
-        padding:5px;
-        text-align:right;
-        }
-        header.feature-box.below{
-        height:800px;
-        background-color:blue;
-        margin-top:-30px;
-        background-image:url("../static/images/front.png");
-        background-size:100%;
-        background-position:center;
-        }
-        ul{
-        list-style:none;
-        padding:0px;}
-        li{
-        display:inline-block;
-        background-color:gray;
-        border-radius:10px;
-        padding:10px;
-        margin:10px;
-        }
-        li:hover{
-        background-color:red;
-        margin:10px;
-        }
-        header a{
-        color:white;
-        text-decoration:none;
-        width:100%;
-        }
-        .details{
-        height:80px;
-        margin:40px;
-        padding:0px;
-        font-size:40px;
-        background-color:gray;
-        text-align:center;
-        color:black;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+        :root {
+            --bg: #0a0a0f;
+            --card: #111118;
+            --accent: #00d4ff;
+            --accent2: #7b5cf0;
+            --text: #f0f0f5;
+            --muted: #6b6b80;
+            --border: rgba(0, 212, 255, 0.18);
         }
 
-
-        .features{
-        background:white;
-        color:gray;
-        display:flex;
-        flex-direction:row;
-        padding:20px;
-
-        }
-        .features figure
-        {/*background:pink;*/
-        width:400px;
-        margin:auto;
-        text-align:center;
-        text-transform:uppercase;
-        }
-        .features figure img{
-        border-radius:10%;
-        width:400px;
-        }
-        div.main{
-        display:flex;
-        margin:40px;
-        letter-spacing:1px;
-        h1, h2, h3, h4, h5, h6 {
-          font-family: "Playfair Display";
-    letter-spacing: 5px;
-        }
-        }
-        .subpart2{
-        text-align:center;
-        text-transform:uppercase;
-        }
-        .subpart2 figure img{
-        border-radius:4%;
-        width:800px;
-        }
-        .contactpage{
-        margin:20px;
-        }
-        #textbox {
-       font-size: 18pt;
-        height: 42px;
-        width : 1000px;
-        }
-        #textboxes {
-       font-size: 18pt;
-        height: 42px;
-        width : 1000px;
-        }
-        footer{
-        background-color:black;
-        text-align:center;
-        margin:0px;
-        padding:0px;
-        color:white;
-        font-size:20px;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            height: 64px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 212, 255, 0.12);
+            color: var(--accent);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 64px;
+        }
+
+        /* animated grid background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            animation: gridPan 20s linear infinite;
+        }
+
+        @keyframes gridPan {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 48px 48px;
+            }
+        }
+
+        /* scan line sweep */
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: scanLine 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes scanLine {
+            0% {
+                top: 0%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(0, 212, 255, 0.55);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(0, 212, 255, 0.08);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            text-align: center;
+            padding: 72px 24px 48px;
+        }
+
+        .section-label h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-label h2 span {
+            color: var(--accent);
+        }
+
+        .divider {
+            width: 48px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 14px auto 0;
+        }
+
+        /* ── CARDS ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            padding: 0 48px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 28px;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.2px;
+        }
+
+        .card p {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── OVERVIEW SECTION ── */
+        .overview {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 48px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .overview-block {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .overview-block:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .overview-block h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .overview-block p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 28px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .cards-grid {
+                padding: 0 20px 60px;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+                padding: 0 20px 60px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header class="feature-box right">
-        
-        <nav>
-            <ul>
+
+    <nav>
+        <div class="nav-logo">YOLOv8</div>
+        <ul class="nav-links">
             <li><a href="/home">Home</a></li>
-            <li><a href="/FrontPage">Video/Image</a></li>
-            <li><a href="/webcam">LiveWebcam</a></li>
-            </ul>
-        </nav>
-    </header>
+            <li><a href="/FrontPage">Video / Image</a></li>
+            <li><a href="/webcam">Live Webcam</a></li>
+        </ul>
+    </nav>
 
-    <header class="feature-box below">
-    </header>
-
-
-    <section class="details">
-        <h1>Sample Results</h1>
-
-    </section>
-    <section class="features">
-        <figure>
-            <img src="../static/images/1.png" alt="YOLOv8 Results 1">
-            <figcaption>YOLOv8 Results 1</figcaption>
-        </figure>
-        <figure>
-            <img src="../static/images/2.png" alt="YOLOv8 Results 2">
-            <figcaption>YOLOv8 Results 2</figcaption>
-        </figure>
-        <figure>
-            <img src="../static/images/3.png" alt="YOLOv8 Results 3">
-            <figcaption>YOLOv8 Results 3</figcaption>
-    </figure>
-    </section>
-    <div class="main">
-        <div class="subpart1">
-            <h1>PPE Safety Kit Object Detection</h1><br>
-            <h4>Overview</h4>
-            <p>This project aims to detect PPE safety kits (Personal Protective Equipment) using YOLO (You Only Look Once) object detection algorithm. The model can detect various types of equipment including 'Hardhat', 'Mask', 'NO-Hardhat', 'NO-Mask', 'NO-Safety Vest', 'Person', 'Safety Cone','Safety Vest', 'machinery', 'vehicle' .The target audience for this project includes individuals or organizations who want to ensure the safety of their employees or people working in hazardous environments.</p><br>
-            
-            <h4>Dataset</h4>
-            <p>We used the PPE detection dataset available on Roboflow for training our model. The dataset contains images of people wearing PPE equipment in different environments.Dataset is annotated and have classes = ['Hardhat', 'Mask', 'NO-Hardhat', 'NO-Mask', 'NO-Safety Vest', 'Person', 'Safety Cone','Safety Vest', 'machinery','vehicle'] . Training set contains 2.6k images , validation set contains 114 images and Testing set contains 82 images. Input dimensions of single image is 640x640</p><br>
-            
-            
-
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Real-time Detection</div>
+            <h1 class="hero-title">
+                Object Detection<br>with <span>YOLOv8</span>
+            </h1>
+            <p class="hero-sub">
+                Detect PPE safety equipment instantly — hardhats, masks, vests, and more — across images, video, and
+                live webcam feeds.
+            </p>
+            <div class="hero-cta">
+                <a href="/FrontPage" class="btn btn-primary">Try on Image / Video</a>
+                <a href="/webcam" class="btn btn-ghost">Live Webcam →</a>
+            </div>
         </div>
+    </section>
 
-      <div class="subpart2"><figure>
-      <img src="../static/images/1.png"  alt="Image Missing">
-          <figcaption>Sample Results</figcaption>
-        </figure>
-      </div>
-  </div>
+    <div class="section-label">
+        <h2>Sample <span>Results</span></h2>
+        <div class="divider"></div>
+    </div>
 
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">🪖</div>
+            <h3>Hardhat Detection</h3>
+            <p>Identifies workers wearing or missing hardhats in real-time across any environment.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">😷</div>
+            <h3>Mask & Vest</h3>
+            <p>Detects safety masks and high-visibility vests to ensure compliance on-site.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🚧</div>
+            <h3>Zone & Machinery</h3>
+            <p>Tracks safety cones, vehicles, and heavy machinery proximity to personnel.</p>
+        </div>
+    </div>
 
+    <div class="section-label">
+        <h2>Project <span>Overview</span></h2>
+        <div class="divider"></div>
+    </div>
+
+    <div class="overview">
+        <div class="overview-block">
+            <h4>About</h4>
+            <p>
+                This project detects PPE safety kits using the YOLOv8 object detection algorithm.
+                The model identifies compliance and violations across 10 classes in images, video files, and live webcam
+                streams.
+            </p>
+            <div class="tag-list">
+                <span class="tag">Hardhat</span>
+                <span class="tag">Mask</span>
+                <span class="tag">Safety Vest</span>
+                <span class="tag">Person</span>
+                <span class="tag">Safety Cone</span>
+                <span class="tag">Machinery</span>
+                <span class="tag">Vehicle</span>
+            </div>
+        </div>
+        <div class="overview-block">
+            <h4>Dataset</h4>
+            <p>
+                Trained on the Roboflow PPE detection dataset with annotated images across varied environments.
+                Input resolution is 640×640 pixels.
+            </p>
+            <div class="tag-list">
+                <span class="tag">2.6k Train Images</span>
+                <span class="tag">114 Validation</span>
+                <span class="tag">82 Test</span>
+                <span class="tag">640×640 Input</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with <span>YOLOv8</span> · Object Detection · PPE Safety</p>
+    </footer>
+
+</body>
+
+</html>

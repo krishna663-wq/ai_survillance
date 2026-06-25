@@ -59,11 +59,14 @@ def home():
 # Rendering the Webcam Rage
 #Now lets make a Webcam page for the application
 #Use 'app.route()' method, to render the Webcam page at "/webcam"
-@app.route("/webcam", methods=['GET','POST'])
-
+@app.route("/webcam", methods=['GET', 'POST'])
 def webcam():
     session.clear()
-    return render_template('ui.html')
+
+    # Create form object for Jinja template
+    form = UploadFileForm()
+
+    return render_template('ui.html', form=form)
 @app.route('/FrontPage', methods=['GET','POST'])
 def front():
     # Upload File Form: Create an instance for the Upload File Form

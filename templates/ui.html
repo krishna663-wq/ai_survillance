@@ -1,77 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Video</title>
-    <style>
-        body{
-            color:white;
-            margin:0px;
-            padding:0px;
-        }
-        header.feature-box.top{
-        background-color:black;
-        height:100px;
-        margin:0px;
-        padding:20px;
-        text-align:center;
-        }
-        header.feature-box.second{
-        background-color:blue;
-        height:50px;
-        text-align:center;
-        margin-top:-25px;
-        }
-        .features{
-          background-color:black;
-          width: 900px;
-          height: 700px;
-          border-radius: 35px;
-          object-fit: contain;
-          margin:20px;
-        }
-        section.col-sm{
-          background-color:black;
-          width: 1000px;
-          height: 650px;
-          border-radius: 35px;
-          object-fit: contain;
-          margin:40px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Video / Image — YOLOv8</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 
-        img{
-          width: 900px;
-          height: 600px;
-          border-radius: 35px;
-          object-fit: contain;
-          margin:40px;
-        }
+    :root {
+      --bg: #0a0a0f;
+      --card: #111118;
+      --accent: #00d4ff;
+      --accent2: #7b5cf0;
+      --text: #f0f0f5;
+      --muted: #6b6b80;
+      --border: rgba(0, 212, 255, 0.18);
+    }
 
-        .new{
-        color:black;
-        margin:0px;
-        padding:10px;
-        background-color:green;
-        margin:0px;
-        margin-top:-10px;
-        }
-    </style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(10, 10, 15, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--accent);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      text-align: center;
+      padding: 56px 24px 40px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header h1 span {
+      color: var(--accent);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    /* ── UPLOAD CARD ── */
+    .upload-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* drop zone */
+    .drop-zone {
+      border: 2px dashed rgba(0, 212, 255, 0.3);
+      border-radius: 14px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .drop-zone:hover {
+      border-color: var(--accent);
+      background: rgba(0, 212, 255, 0.04);
+    }
+
+    .drop-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .drop-zone p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .drop-zone p strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* file input hidden, label acts as trigger */
+    #fileInput {
+      display: none;
+    }
+
+    .file-label {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 22px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .file-label:hover {
+      background: rgba(0, 212, 255, 0.2);
+      border-color: var(--accent);
+    }
+
+    .selected-file {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.3);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.5);
+    }
+
+    /* ── OUTPUT CARD ── */
+    .output-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .output-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.1);
+    }
+
+    .output-frame {
+      background: #07070d;
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      position: relative;
+    }
+
+    /* animated corner accents */
+    .output-frame::before,
+    .output-frame::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0.6;
+    }
+
+    .output-frame::before {
+      top: 10px;
+      left: 10px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .output-frame::after {
+      bottom: 10px;
+      right: 10px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .output-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .placeholder-text {
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .placeholder-text span {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    /* pulse on the output frame when active */
+    .output-frame.active {
+      animation: framePulse 2s ease-in-out;
+    }
+
+    @keyframes framePulse {
+      0% {
+        box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
+      }
+
+      100% {
+        box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+      }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 0 20px 60px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="feature-box top">
-    <h1><strong>Object Detection using YOLOv8</strong></h1>
-</header>
-<header class="feature-box second">
-     <h1><strong>Output Video</strong></h1>
-</header>
 
-  <section class="col-sm " >
-          <img src="{{ url_for('webapp') }}"   alt="Upload video">
+  <nav>
+    <div class="nav-logo">YOLOv8</div>
+    <ul class="nav-links">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/FrontPage">Video / Image</a></li>
+      <li><a href="/webcam">Live Webcam</a></li>
+    </ul>
+  </nav>
 
-  </section>
+  <div class="page-header">
+    <p class="eyebrow">Detection Engine</p>
+    <h1>Upload <span>Image or Video</span></h1>
+  </div>
 
+  <div class="main-layout">
+
+    <!-- Upload -->
+    <div class="upload-card">
+      <div class="card-title">Input File</div>
+
+      <form method="POST" action="/FrontPage" enctype="multipart/form-data" id="uploadForm">
+        {{ form.hidden_tag() }}
+
+        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+          <div class="drop-icon">📂</div>
+          <p><strong>Click to browse</strong> or drag & drop</p>
+          <p>Supports JPG, PNG, MP4, AVI</p>
+          <input type="file" id="fileInput" name="file"
+            onchange="document.getElementById('fileName').textContent = this.files[0]?.name || ''">
+        </div>
+
+        <div class="selected-file" id="fileName">No file selected</div>
+
+        <button type="submit" class="submit-btn">Run Detection →</button>
+      </form>
+    </div>
+
+    <!-- Output -->
+    <div class="output-card">
+      <div class="card-title">Detection Output</div>
+      <div class="output-frame" id="outputFrame">
+        <img src="{{ url_for('webapp') }}" alt="Detection output"
+          onerror="this.style.display='none'; document.getElementById('placeholder').style.display='block'">
+        <div class="placeholder-text" id="placeholder" style="display:none">
+          <span>🎯</span>
+          Upload a file to see results
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>YOLOv8 · <span>PPE Detection</span> · Object Detection</p>
+  </footer>
+
+  <script>
+    // Pulse the output frame on form submit
+    document.getElementById('uploadForm').addEventListener('submit', function () {
+      document.getElementById('outputFrame').classList.add('active');
+    });
+
+    // Drag-and-drop support
+    const dropZone = document.querySelector('.drop-zone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.style.borderColor = 'var(--accent)';
+      dropZone.style.background = 'rgba(0,212,255,0.06)';
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.style.borderColor = '';
+      dropZone.style.background = '';
+    });
+
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.style.borderColor = '';
+      dropZone.style.background = '';
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        document.getElementById('fileName').textContent = e.dataTransfer.files[0].name;
+      }
+    });
+  </script>
 </body>
+
 </html>

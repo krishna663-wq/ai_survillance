@@ -35,11 +35,13 @@ def ppe_detection(file):
                 # Class Name
                 cls = int(box.cls[0])
                 currentClass = classNames[cls]
+                if currentClass in ['Mask', 'NO-Mask']:
+                    continue
                 print(currentClass)
                 if conf>0.5:
-                    if currentClass =='NO-Hardhat' or currentClass =='NO-Safety Vest' or currentClass == "NO-Mask":
+                    if currentClass =='NO-Hardhat' or currentClass =='NO-Safety Vest':
                         myColor = (0, 0,255) # blue 
-                    elif currentClass =='Hardhat' or currentClass =='Safety Vest' or currentClass == "Mask":
+                    elif currentClass =='Hardhat' or currentClass =='Safety Vest':
                         myColor =(0,255,0) # green
                     else:
                         myColor = (255, 0, 0) # red 

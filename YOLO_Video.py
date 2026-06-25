@@ -8,7 +8,7 @@ def video_detection(path_x):
     cap=cv2.VideoCapture(video_capture)
     frame_width=int(cap.get(3))
     frame_height=int(cap.get(4))
-    #out=cv2.VideoWriter('output.avi', cv2.VideoWriter_fourcc('M', 'J', 'P','G'), 10, (frame_width, frame_height))
+    
 
     model=YOLO("YOLO-Weights/ppe.pt")
     classNames = ['Hardhat', 'Mask', 'NO-Hardhat', 'NO-Mask', 'NO-Safety Vest', 'Person', 'Safety Cone',
@@ -25,14 +25,16 @@ def video_detection(path_x):
                 conf=math.ceil((box.conf[0]*100))/100
                 cls=int(box.cls[0])
                 class_name=classNames[cls]
+                if class_name in ['Mask', 'NO-Mask']:
+                    continue
                 label=f'{class_name}{conf}'
                 t_size = cv2.getTextSize(label, 0, fontScale=1, thickness=2)[0]
                 print(t_size)
                 c2 = x1 + t_size[0], y1 - t_size[1] - 3
-                if class_name == 'Mask' or class_name == 'Hardhat' or class_name == 'Safety Vest':
+                if class_name == 'Hardhat' or class_name == 'Safety Vest':
                     color=(0, 255,0)
 
-                elif class_name == 'NO-Hardhat' or class_name == 'NO-Mask' or class_name == 'NO-Safety Vest':
+                elif class_name == 'NO-Hardhat' or class_name == 'NO-Safety Vest':
                     color = (0,0,255)
 
                 elif class_name == 'machinery' or class_name == 'vehicle':
@@ -45,9 +47,5 @@ def video_detection(path_x):
                     cv2.putText(img, label, (x1,y1-2),0, 1,[255,255,255], thickness=1,lineType=cv2.LINE_AA)
 
         yield img
-        #out.write(img)
-        #cv2.imshow("image", img)
-        #if cv2.waitKey(1) & 0xFF==ord('1'):
-            #break
-    #out.release()
+        
 cv2.destroyAllWindows()
